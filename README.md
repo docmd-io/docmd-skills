@@ -1,51 +1,53 @@
 # docmd-skills
 
-Modular AI agent skills for [docmd](https://github.com/docmd-io/docmd) (`v0.10.0`) — the zero-config, AI-first documentation engine.
+Standalone CLI for installing [docmd](https://github.com/docmd-io/docmd) AI agent skills.
 
-All three skills are **sibling skills** that can be installed together, loaded individually on demand, or cross-referenced by agents when tasks span site operations, framework development, and technical writing.
+Starting in `v2.0.0`, `docmd-skills` delegates directly to [`@docmd/skills`](https://www.npmjs.com/package/@docmd/skills) from the main `docmd` monorepo, so every install automatically pulls the latest skills without waiting on manual syncs.
 
-## Sibling Skills
+If you already have `docmd` installed, you can also run `docmd skills install` directly.
 
-| Skill | Audience | Use Case |
-| ----- | -------- | -------- |
-| **[`docmd-skills`](./skills/docmd-skills/SKILL.md)** | Site Operators & Users | Covers the `@docmd/core` CLI (`init`, `dev`, `build`, `serve`, `doctor`, `validate`, `migrate`, `live`, `mcp`, `add`, `remove`), `docmd.config.js`, Variables & Personalisation (`{{ var }}` & `window.docmd.var`), custom containers & explicit `::: /type` closers, interactive Playgrounds (`::: playground`), native MDX (`.mdx`), 12 core + 4 optional plugins (including OKF, AI, Search, OpenAPI, Threads, Iconify), `public/` static root copying, `docmd serve` production hosting, multi-project workspaces, and the 6-tool MCP server (`stdio` and `POST /mcp`). |
-| **[`docmd-dev`](./skills/docmd-dev/SKILL.md)** | Framework Developers | Covers the `docmd` monorepo architecture (`packages/*` + `@docmd/lite-*`), `@docmd/api` contracts (`loadPlugins`, `resolveTemplate`, `createActionDispatcher`, `runPluginDoctorChecks`), the 14 plugin capabilities (`package.json#docmd`), the 12 `TemplateSlot` entries and asset priority chain (`0`–`25+`), JS / Rust N-API / Python 3.8+ engines, and the v0.10.0 security & regression checklist. |
-| **[`docmd-writer`](./skills/docmd-writer/SKILL.md)** | Documentation Writers | Covers Diátaxis document types (Tutorial, How-To, Reference, Explanation) mapped to OKF `type` metadata, British English voice and style, universal page skeleton, code-block file-title rules, runnable vs illustrative vs interactive `playground` blocks, and variable escaping (`\{{ ... }}`). Defers syntax mechanics to `docmd-skills`. |
+## Included Skills
 
-## Install
+| Skill | Audience | Covers |
+| ----- | -------- | ------ |
+| `docmd-skills` | Site Operators & Users | CLI (`init`, `dev`, `build`, `serve`, `doctor`, `validate`, `migrate`, `deploy`, `live`, `mcp`, `skills`), `docmd.config.js`, Default UI v2 + Classic/Summer templates, palettes, layouts (`doc`, `reference`, `blog`, `raw`), containers (`code-group`, `diff`, `filetree`, `param`, `colors`, `tiles`, `blogs`, `playground`, `openapi`), plugins, workspaces, and MCP. |
+| `docmd-writer` | Documentation Writers | Diataxis document types mapped to OKF metadata, clear technical prose, page structure, code-block conventions, and variable escaping. |
+| `docmd-dev` | Framework Contributors | Monorepo layout (`@docmd/api`, `@docmd/runtime`, `@docmd/core`, `@docmd/ui`, `@docmd/skills`), plugin lifecycle hooks & phases, template slots, JS/Rust/Python engines, and `lite-audit` security checks. |
 
-```bash
-# Install all 3 sibling skills into your agent skills directory
-npx docmd-skills ~/.claude/skills/docmd
-
-# Or install/update any single sibling skill on demand
-npx docmd-skills user ~/.claude/skills/docmd
-npx docmd-skills dev ~/.claude/skills/docmd
-npx docmd-skills writer ~/.claude/skills/docmd
-```
-
-Common target directories include `~/.claude/skills/`, `~/.cursor/skills/`, `~/.copilot/skills/`, or a project-local `.skills/` folder.
-
-## CLI Reference
+## Usage
 
 ```bash
-docmd-skills <dir>                  # Install all 3 sibling skills (docmd-skills, docmd-dev, docmd-writer)
-docmd-skills user <dir>             # Install or update docmd-skills (site operator/user skill)
-docmd-skills dev <dir>              # Install or update docmd-dev (framework developer skill)
-docmd-skills writer <dir>           # Install or update docmd-writer (documentation writer skill)
-docmd-skills remove <dir>           # Remove all installed docmd skills
+# Auto-detect AI agent directories (.agents/skills, .claude/skills, .cursor/skills, .github/skills, .gemini/skills, .windsurf/skills)
+npx docmd-skills install
 
--h, --help                          # Show help
--v, --version                       # Show version (1.3.0 — verified against docmd 0.10.0)
+# Install globally into user home agent directories (~/.agents/skills, ~/.claude/skills, etc.)
+npx docmd-skills install --global
+
+# Include the docmd-dev contributor skill (or install all 3)
+npx docmd-skills install --dev
+npx docmd-skills install --all
+
+# Check detected agent directories and installed versions
+npx docmd-skills status
+
+# Install into a specific directory (or install a single skill)
+npx docmd-skills ~/.claude/skills
+npx docmd-skills user ~/.claude/skills
+npx docmd-skills writer ~/.claude/skills
+npx docmd-skills dev ~/.claude/skills
+
+# Remove installed docmd skills
+npx docmd-skills remove
+npx docmd-skills remove ~/.claude/skills
 ```
 
 ## Links
 
-- GitHub — <https://github.com/docmd-io/docmd-skills>
-- npm — <https://www.npmjs.com/package/docmd-skills>
-- docmd — <https://github.com/docmd-io/docmd>
-- Documentation — <https://docs.docmd.io>
+- GitHub: <https://github.com/docmd-io/docmd-skills>
+- Canonical source: <https://github.com/docmd-io/docmd/tree/main/packages/skills>
+- npm: <https://www.npmjs.com/package/docmd-skills>
+- Documentation: <https://docs.docmd.io>
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE) for details.
+MIT. See [`LICENSE`](./LICENSE) for details.

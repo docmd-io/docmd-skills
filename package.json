@@ -1,17 +1,19 @@
 {
   "name": "docmd-skills",
-  "version": "1.3.0",
-  "description": "AI agent skills for docmd (v0.10.0) – the zero-config AI-first documentation engine. Provides three sibling skills: docmd-skills (site configuration, CLI, variables, MDX, plugins, serve, deploy), docmd-dev (framework internals, plugins, templates, engines), and docmd-writer (Diátaxis prose & authoring).",
+  "version": "2.0.0",
+  "description": "Standalone CLI wrapper for @docmd/skills. Installs up-to-date AI agent skills for docmd (docmd-skills, docmd-writer, docmd-dev) across Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Copilot, and Windsurf.",
   "type": "module",
   "bin": {
     "docmd-skills": "bin/docmd-skills.js"
   },
   "files": [
     "bin/",
-    "skills/",
     "README.md",
     "LICENSE"
   ],
+  "dependencies": {
+    "@docmd/skills": ">=0.11.0-beta.0"
+  },
   "engines": {
     "node": ">=20"
   },
