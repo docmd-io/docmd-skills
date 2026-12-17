@@ -1,53 +1,54 @@
-# docmd-skills
+<div align="center">
 
-Standalone CLI for installing [docmd](https://github.com/docmd-io/docmd) AI agent skills.
+  <h1>docmd-skills</h1>
 
-Starting in `v2.0.0`, `docmd-skills` delegates directly to [`@docmd/skills`](https://www.npmjs.com/package/@docmd/skills) from the main `docmd` monorepo, so every install automatically pulls the latest skills without waiting on manual syncs.
+  <p>
+    <b>Standalone CLI for installing official docmd AI agent skills.</b><br/>
+    Keeps Claude Code, Codex, Cursor, Copilot, Gemini CLI, and Windsurf synced with the latest <code>@docmd/skills</code> package.
+  </p>
 
-If you already have `docmd` installed, you can also run `docmd skills install` directly.
+  <p>
+    <a href="https://www.npmjs.com/package/docmd-skills"><img src="https://img.shields.io/npm/v/docmd-skills.svg?style=flat-square&color=CB3837" alt="npm version"></a>
+    <a href="https://www.npmjs.com/package/docmd-skills?activeTab=versions"><img src="https://img.shields.io/npm/dm/docmd-skills.svg?style=flat-square&color=38bd24" alt="monthly downloads"></a>
+    <a href="https://github.com/docmd-io/docmd-skills"><img src="https://img.shields.io/github/stars/docmd-io/docmd-skills?style=flat-square&logo=github" alt="GitHub stars"></a>
+    <a href="https://github.com/docmd-io/docmd-skills/blob/main/LICENSE"><img src="https://img.shields.io/github/license/docmd-io/docmd-skills.svg?style=flat-square&color=A31F34" alt="MIT licence"></a>
+  </p>
 
-## Included Skills
+  <p><b>
+    <a href="https://docs.docmd.io">Documentation</a> &nbsp;•&nbsp;
+    <a href="https://www.npmjs.com/package/docmd-skills">npm</a> &nbsp;•&nbsp;
+    <a href="https://github.com/docmd-io/docmd/tree/main/packages/skills">Canonical Source</a>
+  </b></p>
 
-| Skill | Audience | Covers |
-| ----- | -------- | ------ |
-| `docmd-skills` | Site Operators & Users | CLI (`init`, `dev`, `build`, `serve`, `doctor`, `validate`, `migrate`, `deploy`, `live`, `mcp`, `skills`), `docmd.config.js`, Default UI v2 + Classic/Summer templates, palettes, layouts (`doc`, `reference`, `blog`, `raw`), containers (`code-group`, `diff`, `filetree`, `param`, `colors`, `tiles`, `blogs`, `playground`, `openapi`), plugins, workspaces, and MCP. |
-| `docmd-writer` | Documentation Writers | Diataxis document types mapped to OKF metadata, clear technical prose, page structure, code-block conventions, and variable escaping. |
-| `docmd-dev` | Framework Contributors | Monorepo layout (`@docmd/api`, `@docmd/runtime`, `@docmd/core`, `@docmd/ui`, `@docmd/skills`), plugin lifecycle hooks & phases, template slots, JS/Rust/Python engines, and `lite-audit` security checks. |
+</div>
 
-## Usage
+## Quick Start
 
 ```bash
-# Auto-detect AI agent directories (.agents/skills, .claude/skills, .cursor/skills, .github/skills, .gemini/skills, .windsurf/skills)
+# Auto-detect local AI agent directories and install docmd skills
 npx docmd-skills install
 
-# Install globally into user home agent directories (~/.agents/skills, ~/.claude/skills, etc.)
+# Install globally into your home agent directories
 npx docmd-skills install --global
 
-# Include the docmd-dev contributor skill (or install all 3)
-npx docmd-skills install --dev
-npx docmd-skills install --all
-
-# Check detected agent directories and installed versions
+# Check detected directories and installed versions
 npx docmd-skills status
-
-# Install into a specific directory (or install a single skill)
-npx docmd-skills ~/.claude/skills
-npx docmd-skills user ~/.claude/skills
-npx docmd-skills writer ~/.claude/skills
-npx docmd-skills dev ~/.claude/skills
-
-# Remove installed docmd skills
-npx docmd-skills remove
-npx docmd-skills remove ~/.claude/skills
 ```
 
-## Links
+If `@docmd/core` is already installed, you can run `docmd skills install` directly.
 
-- GitHub: <https://github.com/docmd-io/docmd-skills>
-- Canonical source: <https://github.com/docmd-io/docmd/tree/main/packages/skills>
-- npm: <https://www.npmjs.com/package/docmd-skills>
-- Documentation: <https://docs.docmd.io>
+## Capabilities
 
-## License
+* **Always up to date:** Delegates directly to `@docmd/skills` from the main `docmd` monorepo so installs always pull current instructions.
+* **Three focused skill packs:** Includes `docmd-skills` (site building and configuration), `docmd-writer` (documentation writing), and `docmd-dev` (monorepo development).
+* **Multi-agent auto-detection:** Discovers `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.github/skills`, `.gemini/skills`, and `.windsurf/skills` automatically.
 
-MIT. See [`LICENSE`](./LICENSE) for details.
+**[Read the docmd documentation →](https://docs.docmd.io)**
+
+## Ecosystem
+
+`docmd-skills` is the standalone CLI wrapper for `@docmd/skills`, maintained as part of the [docmd](https://github.com/docmd-io/docmd) ecosystem.
+
+## Licence
+
+MIT Licence. See [LICENSE](https://github.com/docmd-io/docmd-skills/blob/main/LICENSE) for details.
