@@ -3,8 +3,8 @@
   <h1>docmd-skills</h1>
 
   <p>
-    <b>Standalone CLI for installing official docmd AI agent skills.</b><br/>
-    Keeps Claude Code, Codex, Cursor, Copilot, Gemini CLI, and Windsurf synced with the latest <code>@docmd/skills</code> package.
+    <b>Standalone CLI for installing and launching official docmd AI agent skills.</b><br/>
+    Keeps Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Antigravity, Copilot, and Windsurf synced with the latest <code>@docmd/skills</code> package.
   </p>
 
   <p>
@@ -24,24 +24,37 @@
 
 ## Quick Start
 
+Install `docmd` skills into your agent and launch it in one command (works even before installing `@docmd/core`):
+
 ```bash
-# Auto-detect local AI agent directories and install docmd skills
+# Install skills for your agent and launch the CLI immediately
+npx docmd-skills --claude
+npx docmd-skills --codex
+npx docmd-skills --gemini
+npx docmd-skills --opencode
+
+# Or install directly into IDE agent skill folders
+npx docmd-skills --cursor
+npx docmd-skills --copilot
+npx docmd-skills --windsurf
+npx docmd-skills --antigravity
+
+# Auto-detect all local agent directories (no launch)
 npx docmd-skills install
 
-# Install globally into your home agent directories
+# Install globally or inspect status
 npx docmd-skills install --global
-
-# Check detected directories and installed versions
 npx docmd-skills status
 ```
 
-If `@docmd/core` is already installed, you can run `docmd skills install` directly.
+Pass `--no-launch` (or `--install-only`) alongside any CLI agent flag to install without opening the REPL. If `@docmd/core` is already installed, the exact same flags also work via `npx @docmd/core --claude`, `npx @docmd/core --codex`, or `docmd skills --claude`.
 
 ## Capabilities
 
-* **Always up to date:** Delegates directly to `@docmd/skills` from the main `docmd` monorepo so installs always pull current instructions.
-* **Three focused skill packs:** Includes `docmd-skills` (site building and configuration), `docmd-writer` (documentation writing), and `docmd-dev` (monorepo development).
-* **Multi-agent auto-detection:** Discovers `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.github/skills`, `.gemini/skills`, and `.windsurf/skills` automatically.
+* **Always up to date:** Thin CLI wrapper that delegates directly to the latest `@docmd/skills` package from the `docmd` monorepo with zero dependency on the full monorepo.
+* **One-command agent launch:** Supports `--claude`, `--codex`, `--gemini`, `--opencode`, `--copilot`, `--cursor`, `--windsurf`, and `--antigravity` with optional initial prompts (`npx docmd-skills --codex "Set up docs"`).
+* **Seamless `@docmd/core` bootstrap:** Automatically detects whether `@docmd/core` is installed and guides humans (interactive prompt) or AI agents (non-interactive command output) cleanly.
+* **Three focused skill packs:** Includes `docmd-skills` (site building and configuration), `docmd-writer` (documentation writing), and `docmd-dev` (monorepo and plugin development via `--dev`).
 
 **[Read the docmd documentation →](https://docs.docmd.io)**
 

@@ -12,7 +12,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@docmd/skills": ">=0.11.0-beta.0"
+    "@docmd/skills": ">=0.11.0"
   },
   "engines": {
     "node": ">=20"
